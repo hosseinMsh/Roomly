@@ -2,6 +2,9 @@
 
 Welcome to the engineering documentation for **Roomly**, a distributed, low-latency, bandwidth-efficient video conferencing, online classroom, and webinar platform.
 
+> [!IMPORTANT]
+> Autonomous coding agents working in this repository **must** read [AGENTS.md](../AGENTS.md) before modifying code, schemas, or architecture.
+
 ## Documentation Map
 
 ### Product & Requirements

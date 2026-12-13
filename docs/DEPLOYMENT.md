@@ -9,9 +9,10 @@ Local development brings up the full infrastructure stack via `infra/docker/dock
 - `minio`: MinIO S3-compatible storage (`9000`, console `9001`) + bucket init job
 - `livekit`: LiveKit Server (`7880` WS, `7881` TCP, `7882/udp` ICE mux)
 - `coturn`: TURN/STUN server (`3478`)
-- `prometheus`, `grafana`, `loki`: Observability profile
+- `prometheus` (`9091`), `grafana` (`3001`), `loki` (`3100`): Observability profile (`--profile observability`)
+- `roomly-server` (`8080`/`9090`), `media-agent` (`9100`), `frontend` (`5173`): Full-containerized application profile (`--profile app`)
 
-Control-plane Rust binaries and frontend Vite dev server run either natively on the host for rapid edit-compile-test cycles or inside Compose profiles.
+Control-plane Rust binaries and frontend Vite dev server can run natively on the host for rapid edit-compile-test cycles or inside Docker via `--profile app`.
 
 ## 2. Production Topology (Kubernetes)
 

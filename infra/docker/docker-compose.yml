@@ -60,7 +60,7 @@ services:
     volumes:
       - minio_data:/data
     healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/minio/health/live"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -93,11 +93,6 @@ services:
       - "50000-50100:50000-50100/udp"
     volumes:
       - ./livekit.yaml:/etc/livekit.yaml:ro
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:7880/ > /dev/null 2>&1 || exit 1"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
 
   coturn:
     image: coturn/coturn:4.6.2-alpine
@@ -109,12 +104,84 @@ services:
     volumes:
       - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
 
+  roomly-server:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    container_name: roomly-server
+    profiles: ["app"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+    environment:
+      ROOMLY_ENV: development
+      ROOMLY_HTTP_ADDR: 0.0.0.0:8080
+      ROOMLY_GRPC_ADDR: 0.0.0.0:9090
+      DATABASE_URL: postgres://${POSTGRES_USER:-roomly}:${POSTGRES_PASSWORD:-roomly_dev_password}@postgres:5432/${POSTGRES_DB:-roomly}
+      REDIS_URL: redis://redis:6379
+      NATS_URL: nats://nats:4222
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me-32-bytes-minimum-secret}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-devkey}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-devsecret_change_me_at_least_32_characters}
+      LIVEKIT_WS_URL: ws://localhost:7880
+      LIVEKIT_HTTP_URL: http://livekit:7880
+      TURN_URLS: turn:localhost:3478?transport=udp,turn:localhost:3478?transport=tcp
+      TURN_SHARED_SECRET: ${TURN_SHARED_SECRET:-dev_turn_shared_secret_change_me}
+      S3_ENDPOINT: http://localhost:9000
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-minioadmin}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-minioadmin_dev_only}
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/readyz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  media-agent:
+    build:
+      context: ../../media
+      dockerfile: Dockerfile
+    container_name: roomly-media-agent
+    profiles: ["app"]
+    depends_on:
+      roomly-server:
+        condition: service_healthy
+      livekit:
+        condition: service_started
+    environment:
+      MEDIA_NODE_ID: media-docker-1
+      MEDIA_NODE_REGION: local
+      LIVEKIT_PUBLIC_WS_URL: ws://localhost:7880
+      LIVEKIT_API_URL: http://livekit:7880
+      SCHEDULER_HTTP_URL: http://roomly-server:8080
+      MEDIA_NIC_CAPACITY_BPS: "10000000000"
+    ports:
+      - "9100:9100"
+
+  frontend:
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile
+    container_name: roomly-frontend
+    profiles: ["app"]
+    depends_on:
+      roomly-server:
+        condition: service_healthy
+    ports:
+      - "5173:80"
+
   prometheus:
     image: prom/prometheus:v2.55.1
     container_name: roomly-prometheus
     profiles: ["observability"]
     ports:
-      - "9090:9090"
+      - "9091:9090"
     volumes:
       - ../observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ../observability/alerts.yml:/etc/prometheus/alerts.yml:ro

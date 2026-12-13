@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+!.env.example
+backend/target
+frontend/node_modules
+frontend/dist
+frontend/.vite
+media/bin
+data
+*.log
+.DS_Store
