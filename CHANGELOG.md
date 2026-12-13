@@ -6,6 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Con
 ## [Unreleased]
 
 ### Added
+- `roomly-identity` crate implementing Argon2id registration/login, rotating refresh tokens with reuse family revocation, session management, user profiles (`en`/`fa`), and multi-tenant organization RBAC (with PostgreSQL and in-memory repositories).
 - gRPC Protobuf contracts (`proto/roomly/*.proto`) and `roomly-proto` crate compiled via `protox` + `tonic-build`.
 - PostgreSQL initial migration (`backend/migrations/0001_initial_schema.sql`) covering isolated schemas and transactional outbox.
 - `roomly-common` crate with `AppError`, `AppConfig`, Argon2id password hashing, HS256 JWT issuance/verification, rate limiting, tracing, and Prometheus metrics registry.

@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/roomly-proto",
     "crates/roomly-common",
+    "crates/roomly-identity",
 ]
 
 [workspace.package]

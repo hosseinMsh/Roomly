@@ -18,9 +18,9 @@ Every task has a concrete completion condition. Never mark an item done until im
 - [x] Pass `cargo fmt --check`, `cargo clippy -- -D warnings`, and `cargo test`.
 
 ## Phase 5: Identity, User & Organization Services
-- [ ] Implement Argon2id registration, login, short-lived JWT issuance, refresh token rotation with reuse revocation, and session management.
-- [ ] Implement user profiles (`en`/`fa` locale) and multi-tenant organization memberships.
-- [ ] Pass unit & security integration tests for auth, reuse detection, and tenant isolation.
+- [x] Implement Argon2id registration, login, short-lived JWT issuance, refresh token rotation with reuse revocation, and session management.
+- [x] Implement user profiles (`en`/`fa` locale) and multi-tenant organization memberships.
+- [x] Pass unit & security integration tests for auth, reuse detection, and tenant isolation.
 
 ## Phase 6: Room Management
 - [ ] Implement room creation (`interactive_meeting`, `large_classroom`, `webinar`), lifecycle transitions, roles, invitations, and hand-raise workflow.
