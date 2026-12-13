@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> scheduled : Room Created
+    scheduled --> live : Host Starts Room / Scheduler Assigns Node
+    scheduled --> cancelled : Host Cancels Before Start
+    live --> ended : Host Ends Room or Inactivity Timeout
+    ended --> [*]
+    cancelled --> [*]
+
+    state live {
+        [*] --> active
+        active --> draining_node : Operator Drains Assigned Node
+        draining_node --> active : Continues Until Natural Room End
+    }

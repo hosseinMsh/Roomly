@@ -1,0 +1,39 @@
+flowchart TB
+    Internet(("Public Internet"))
+    DNS["DNS / Anycast / GeoLB"]
+
+    subgraph Edge["Edge & Ingress"]
+        L7["TLS Ingress (HTTPS / WSS 443)"]
+        TURN["coturn Pool (UDP/TCP 3478, TURNS 443)"]
+    end
+
+    subgraph K8sControl["Kubernetes Control Plane Pool"]
+        GW["API Gateway Replicas (HPA)"]
+        SVCS["Domain Services (Identity, Room, Scheduler, Chat, Media-Control, Storage)"]
+        OBS["Prometheus + Grafana + Loki + OTel"]
+    end
+
+    subgraph MediaPool["Dedicated Media Node Pool (HostNetwork / 10GbE)"]
+        MN1["Media Node 1 (LiveKit + Agent)"]
+        MN2["Media Node 2 (LiveKit + Agent)"]
+        MNn["Media Node N (LiveKit + Agent)"]
+    end
+
+    subgraph Stateful["HA Data Tier"]
+        PG[("PostgreSQL HA Primary + Replica")]
+        NATS["NATS JetStream 3-Node Cluster"]
+        RED[("Redis Sentinel Cluster")]
+        S3[("S3-Compatible Object Storage")]
+    end
+
+    Internet --> DNS
+    DNS --> L7
+    DNS --> TURN
+    DNS -- "Direct WebRTC UDP/TCP" --> MediaPool
+
+    L7 --> GW
+    GW --> SVCS
+    SVCS --> PG & NATS & RED & S3
+    SVCS --> MediaPool
+    MediaPool --> OBS
+    SVCS --> OBS

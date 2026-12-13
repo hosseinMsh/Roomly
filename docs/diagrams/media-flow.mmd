@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph Publishers["Presenters / Teachers"]
+        CAM["Camera (Simulcast: 180p / 360p / 720p)"]
+        MIC["Mic (Opus + DTX + FEC)"]
+        SCR["Screen Share (Slide Optimized)"]
+    end
+
+    subgraph OriginNode["Origin Media Node (LiveKit SFU)"]
+        ING["DTLS-SRTP Ingress"]
+        DYN["Dynacast & Active Speaker Engine"]
+        EGR["LiveKit Egress"]
+    end
+
+    subgraph OptionalEdge["Stage 3 Cascaded Edge SFU (Large Webinars)"]
+        EDGE1["Edge SFU Node A"]
+        EDGE2["Edge SFU Node B"]
+    end
+
+    subgraph Subscribers["Participants / Students / Viewers"]
+        S1["Desktop Student (Active Speaker 720p + Tiles 180p)"]
+        S2["Mobile Viewer (Audio + 360p Adaptive)"]
+        S3["Constrained Firewall (TURN/TLS 443)"]
+    end
+
+    CAM & MIC & SCR --> ING
+    ING --> DYN
+    DYN -- "Audio Priority + Selected Layers" --> S1
+    DYN -- "Adaptive Low-Bitrate" --> S2
+    DYN -- "Relay" --> S3
+    DYN -. "Inter-SFU Relay" .-> EDGE1 & EDGE2
+    DYN --> EGR

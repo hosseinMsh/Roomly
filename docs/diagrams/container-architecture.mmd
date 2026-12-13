@@ -1,0 +1,50 @@
+flowchart TB
+    Client["Web / Mobile Client (React + LiveKit SDK)"]
+
+    subgraph ControlPlane["Control Plane (Rust)"]
+        GW["API Gateway & WS Edge (Axum)"]
+        ID["Identity & User Services"]
+        ORG["Organization Service"]
+        ROOM["Room Service"]
+        SCHED["Capacity Scheduler"]
+        MCTL["Media Control Service"]
+        CHAT["Chat Service"]
+        STOR["Storage Service"]
+        WORK["Notification & Analytics Workers"]
+    end
+
+    subgraph DataInfra["Data & Messaging"]
+        PG[("PostgreSQL 16 (Schema-per-Service)")]
+        RED[("Redis 7 (Ephemeral Presence / Rate Limits)")]
+        NATS["NATS JetStream"]
+        S3[("MinIO / S3 Storage")]
+    end
+
+    subgraph MediaPlane["Media Plane (Go)"]
+        LK["LiveKit SFU"]
+        AGENT["Media Node Telemetry Agent"]
+        EGRESS["LiveKit Egress (Recording)"]
+        TURN["coturn STUN/TURN"]
+    end
+
+    Client -- "HTTPS / WSS" --> GW
+    GW --> ID
+    GW --> ORG
+    GW --> ROOM
+    GW --> CHAT
+    GW --> STOR
+
+    ROOM -- "gRPC AllocateRoom" --> SCHED
+    ROOM -- "gRPC Provision/Token" --> MCTL
+    MCTL -- "Twirp / HTTP" --> LK
+    AGENT -- "gRPC Heartbeat & Capacity" --> SCHED
+
+    ID & ORG & ROOM & SCHED & CHAT & STOR --> PG
+    GW & CHAT & LK --> RED
+    ROOM & CHAT & MCTL & STOR --> NATS
+    NATS --> WORK
+    STOR -- "Presign" --> S3
+    EGRESS --> S3
+    Client -- "WebRTC SRTP" --> LK
+    Client -. "Fallback Relay" .-> TURN
+    TURN -.-> LK

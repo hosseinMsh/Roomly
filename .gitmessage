@@ -1,0 +1,7 @@
+# <type>(<scope>): <subject>
+#
+# Types: feat, fix, docs, perf, refactor, test, build, ci, chore
+# Scopes: identity, user, org, room, scheduler, media, chat, storage, notification, analytics, frontend, infra, architecture
+#
+# Body: Explain WHAT changed and WHY (not how).
+# Footer: Reference issues or breaking changes if applicable.

@@ -1,0 +1,52 @@
+# Roomly Implementation TODO Tracker
+
+Every task has a concrete completion condition. Never mark an item done until implemented and verified.
+
+## Phase 0–2: Discovery, Docs & Git Foundation
+- [x] Inspect workspace and available host tools. (Verified: `rustc 1.99.1`, `protoc`, `node v26.10.0`, `pnpm 11.10.0`, `git 2.54.0`.)
+- [x] Author complete `docs/` tree (`README.md`, architecture docs, ADRs 0001–0007, 6 Mermaid diagrams, 12 service specs, 6 ops runbooks).
+- [x] Initialize Git repository with `.gitignore`, `.gitattributes`, `.editorconfig`, `.gitmessage`, `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `.env.example`, and CI workflow.
+
+## Phase 3: Infrastructure Foundation
+- [ ] Create `infra/docker/docker-compose.yml` for Postgres, Redis, NATS JetStream, MinIO, LiveKit, coturn, Prometheus, Grafana, Loki.
+- [ ] Add LiveKit, coturn, Prometheus, Grafana, and NATS configuration files and validate syntax.
+
+## Phase 4: Backend Foundation (Rust)
+- [ ] Create `proto/roomly/*.proto` gRPC contracts.
+- [ ] Create Rust workspace (`backend/Cargo.toml`) with `roomly-common`, `roomly-proto`, `roomly-db`, and `roomly-server`.
+- [ ] Implement structured errors, config loader, tracing/OpenTelemetry setup, health/readiness endpoints, and PostgreSQL migrations.
+- [ ] Pass `cargo fmt --check`, `cargo clippy -- -D warnings`, and `cargo test`.
+
+## Phase 5: Identity, User & Organization Services
+- [ ] Implement Argon2id registration, login, short-lived JWT issuance, refresh token rotation with reuse revocation, and session management.
+- [ ] Implement user profiles (`en`/`fa` locale) and multi-tenant organization memberships.
+- [ ] Pass unit & security integration tests for auth, reuse detection, and tenant isolation.
+
+## Phase 6: Room Management
+- [ ] Implement room creation (`interactive_meeting`, `large_classroom`, `webinar`), lifecycle transitions, roles, invitations, and hand-raise workflow.
+- [ ] Pass room lifecycle & RBAC tests.
+
+## Phase 7: Media Integration
+- [ ] Implement `media-control` service (LiveKit Twirp/API client, room-scoped LiveKit JWT minting, role-to-grant mapping, webhook verification).
+- [ ] Implement Go `media/` (`roomly-media-agent`) collecting node CPU/RAM/NIC + LiveKit telemetry and exposing health/drain endpoints.
+
+## Phase 8: Persistent Chat
+- [ ] Implement monotonic `seq` room chat persistence, NATS JetStream fan-out adapter, WebSocket endpoint, reconnection replay (`after_seq`), and moderation.
+- [ ] Pass ordering, isolation, and replay tests.
+
+## Phase 9: Capacity Management & Scheduler
+- [ ] Implement benchmark profile capacity calculation, safety margins, node registration/heartbeat, drain workflow, and allocation audit logging.
+- [ ] Pass placement, overload rejection, drain, and stale-heartbeat tests.
+
+## Phase 10: Storage & Recording
+- [ ] Implement S3 presigned PUT/GET, MIME/size/quota validation, multipart metadata, and recording job lifecycle + retention policy.
+- [ ] Pass storage validation and recording state tests.
+
+## Phase 11: Frontend Application
+- [ ] Build React + TypeScript + Vite responsive mobile-first app with English LTR & Persian RTL (`fa`) support.
+- [ ] Build Auth, Org/Room Dashboard, Pre-Join Device Check, Meeting/Classroom/Webinar Room UI (LiveKit SDK), Participant Moderation, Persistent Chat, File Sharing, and Screen Share.
+- [ ] Pass `tsc --noEmit`, `eslint`, and Vitest component tests.
+
+## Phase 12–13: Benchmarking, Load Testing & Production Readiness
+- [ ] Build reproducible signaling & media load-testing tools under `benchmarks/`.
+- [ ] Create Kubernetes manifests (`infra/k8s/`), Prometheus alert rules, backup/restore scripts, and final security review.

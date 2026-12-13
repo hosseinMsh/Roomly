@@ -1,0 +1,21 @@
+flowchart LR
+    Teacher["Teacher / Host (Web / Mobile)"]
+    Student["Student / Viewer (Web / Mobile)"]
+    Admin["Org Admin / Operator"]
+
+    subgraph Roomly["Roomly Platform"]
+        CP["Control Plane (Rust API Gateway & Domain Services)"]
+        MP["Media Plane (Go / LiveKit SFU & Egress)"]
+        S3["S3-Compatible Object Storage"]
+    end
+
+    Teacher -- "HTTPS / WSS (Auth, Room, Chat)" --> CP
+    Student -- "HTTPS / WSS (Auth, Room, Chat)" --> CP
+    Admin -- "HTTPS (Org Admin, Capacity Ops)" --> CP
+
+    Teacher -- "WebRTC (ICE/DTLS/SRTP)" --> MP
+    Student -- "WebRTC (ICE/DTLS/SRTP)" --> MP
+
+    Teacher -- "Presigned HTTPS PUT/GET" --> S3
+    Student -- "Presigned HTTPS GET" --> S3
+    MP -- "Recordings (MP4/Tracks)" --> S3

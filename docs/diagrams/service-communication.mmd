@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant GW as API Gateway (Rust)
+    participant ROOM as Room Service
+    participant SCHED as Scheduler Service
+    participant MCTL as Media Control
+    participant LK as LiveKit SFU (Go)
+
+    C->>GW: POST /api/v1/rooms/{id}/join (Bearer JWT)
+    GW->>GW: Verify JWT & Rate Limit
+    GW->>ROOM: gRPC AuthorizeJoin(room_id, user_id)
+    ROOM->>ROOM: Check Org, Status=live, Ban, Role
+    alt Room has no active Media Node
+        ROOM->>SCHED: gRPC AllocateRoom(room_id, mode, expected_users)
+        SCHED->>SCHED: Score healthy non-draining nodes
+        SCHED-->>ROOM: Assigned node_id & endpoint
+    end
+    ROOM->>MCTL: gRPC IssueMediaToken(room_id, user_id, role_grants)
+    MCTL->>LK: EnsureRoomExists(room_id)
+    MCTL-->>ROOM: LiveKit JWT (TTL 10m) + ws_url + ICE/TURN
+    ROOM-->>GW: JoinGrant
+    GW-->>C: 200 OK (media_token, ws_url, ice_servers)
+    C->>LK: WSS Connect + ICE/DTLS/SRTP Media Session
