@@ -47,10 +47,11 @@ When Docker, PostgreSQL, or LiveKit are unavailable on a workstation:
 - Run `cd frontend && pnpm dev`: Vite serves `http://localhost:5173` and proxies `/api` and `/ws` to `http://localhost:8080`.
 - Run `./scripts/verify-all.sh` to validate Rust (`fmt`, `clippy`, `test`), Frontend (`typecheck`, `lint`, `test`, `build`), and infra configs.
 
-## 4. Known Docker Audit Fixes & Host Verification Note
-- **Static Dockerfile & Compose Audit (2026-12-13)**:
-  - Added root `.dockerignore` to exclude `backend/target/` and `frontend/node_modules/` from container build contexts.
-  - Updated `backend/Dockerfile` to `rust:bookworm` (supporting Rust 2024 edition and modern `Cargo.lock` dependencies) and added `curl` for container healthchecks.
-  - Updated `frontend/Dockerfile` to copy `pnpm-workspace.yaml` (`allowBuilds: esbuild`) and added `frontend/nginx.conf` for `/api/` and `/ws/` proxying + SPA routing.
-  - Updated `infra/docker/docker-compose.yml` to check MinIO via `curl -fsS http://localhost:9000/minio/health/live`, removed the shell-based healthcheck on `livekit` (scratch-based image lacks `sh`/`wget`), and added the `--profile app` services.
-- **Runtime Verification Status**: Because `docker` and `docker-compose` are not installed on the current macOS development workstation, `docker compose up` has **not** yet been executed at runtime and must be verified on a Docker-enabled host or CI runner.
+## 4. Docker Registry Mirror Setup & Verification Log
+- **Docker Registry Mirrors (`~/.docker/daemon.json`)**: On networks where `registry-1.docker.io` returns `403 Forbidden`, configure `registry-mirrors` (for example `https://docker.arvancloud.ir`, `https://focker.ir`, `https://docker.iranserver.com`) and restart Docker Desktop.
+- **Buildx Builder Selection**: Ensure the built-in Docker Engine builder is active (`docker buildx use desktop-linux` on Docker Desktop) so builds do not attempt to pull an external `moby/buildkit:buildx-stable-1` container image.
+- **Verified Docker Fixes & Runtime Run (2026-12-13)**:
+  - Switched `minio` image tag in `infra/docker/docker-compose.yml` from `RELEASE.2024-11-07T00-52-20Z` (502 on mirror) to `minio/minio:latest`.
+  - Updated `backend/services/roomly-server/src/state.rs` so `media-local-1` is auto-registered only when running in-memory (`pg_pool.is_none()`), preventing stale synthetic nodes from competing with live `roomly-media-agent` heartbeats in PostgreSQL.
+  - Added `--skip-node-register` and `--media-api-url` to `benchmarks/signaling_load.py` for running against live Docker Compose Media Nodes (`media-docker-1`).
+  - Verified full `--profile app` Compose stack (`postgres`, `redis`, `nats`, `minio`, `minio-init`, `livekit`, `coturn`, `roomly-server`, `media-agent`, `frontend`), MinIO SigV4 presigned PUT/GET, LiveKit `CreateRoom` + verified `room_started` webhook, and `go vet` + `go test -race` inside `golang:1.23-alpine`.

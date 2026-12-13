@@ -29,26 +29,32 @@ def http_json(url: str, method: str = "GET", body: dict | None = None, token: st
         return json.loads(raw) if raw else {}, elapsed_ms
 
 
-async def run_benchmark(base_url: str, rooms: int, users_per_room: int):
+async def run_benchmark(
+    base_url: str,
+    rooms: int,
+    users_per_room: int,
+    media_api_url: str,
+    skip_node_register: bool,
+):
     loop = asyncio.get_running_loop()
 
-    # Register a media node for benchmark placement
-    await loop.run_in_executor(
-        None,
-        http_json,
-        f"{base_url}/api/v1/internal/scheduler/nodes/register",
-        "POST",
-        {
-            "node_id": "bench-media-1",
-            "region": "local",
-            "ws_url": "ws://localhost:7880",
-            "api_url": "http://localhost:7880",
-            "nic_capacity_bps": 10_000_000_000,
-            "memory_total_bytes": 64_000_000_000,
-            "cpu_cores": 32,
-        },
-        None,
-    )
+    if not skip_node_register:
+        await loop.run_in_executor(
+            None,
+            http_json,
+            f"{base_url}/api/v1/internal/scheduler/nodes/register",
+            "POST",
+            {
+                "node_id": "bench-media-1",
+                "region": "local",
+                "ws_url": "ws://localhost:7880",
+                "api_url": media_api_url,
+                "nic_capacity_bps": 10_000_000_000,
+                "memory_total_bytes": 64_000_000_000,
+                "cpu_cores": 32,
+            },
+            None,
+        )
 
     # Register host + fetch org
     host_email = f"bench-host-{uuid.uuid4().hex[:8]}@roomly.test"
@@ -167,5 +173,17 @@ if __name__ == "__main__":
     parser.add_argument("--url", default="http://127.0.0.1:8080")
     parser.add_argument("--rooms", type=int, default=3)
     parser.add_argument("--users-per-room", type=int, default=10)
+    parser.add_argument("--media-api-url", default="http://localhost:7880")
+    parser.add_argument("--skip-node-register", action="store_true")
     args = parser.parse_args()
-    raise SystemExit(asyncio.run(run_benchmark(args.url, args.rooms, args.users_per_room)))
+    raise SystemExit(
+        asyncio.run(
+            run_benchmark(
+                args.url,
+                args.rooms,
+                args.users_per_room,
+                args.media_api_url,
+                args.skip_node_register,
+            )
+        )
+    )

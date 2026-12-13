@@ -50,4 +50,5 @@ Every task has a concrete completion condition. Never mark an item done until im
 ## Phase 12–13: Benchmarking, Load Testing & Production Readiness
 - [x] Build reproducible signaling & media load-testing tools under `benchmarks/` and record local signaling benchmark (`benchmarks/results/2026-12-13-signaling-local.md`).
 - [x] Create Kubernetes manifests (`infra/k8s/base/`), Prometheus alert rules, backup script (`scripts/backup-postgres.sh`), and `scripts/verify-all.sh`.
-- [ ] Run progressive real-media RTP benchmarks (`10`..`1000` participants) and PostgreSQL/Docker integration suite on a Docker + Go + LiveKit host.
+- [x] Verify full Docker Compose `--profile app` stack (`postgres`, `redis`, `nats`, `minio`, `livekit`, `coturn`, `roomly-server`, `media-agent`, `frontend`) and Go `go test -race ./...` inside container.
+- [ ] Run progressive real-media RTP benchmarks (`10`..`1000` participants) with `benchmarks/media_load.sh` (`livekit-cli`).

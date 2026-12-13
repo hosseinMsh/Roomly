@@ -124,7 +124,7 @@ impl AppState {
         };
 
         let scheduler = Arc::new(SchedulerAppService::new(scheduler_repo, config.clone()));
-        if config.env == "development" {
+        if config.env == "development" && pg_pool.is_none() {
             let _ = scheduler
                 .register_node(RegisterNodeInput {
                     node_id: "media-local-1".to_string(),
