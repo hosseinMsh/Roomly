@@ -6,6 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Con
 ## [Unreleased]
 
 ### Added
+- Responsive mobile-first React + TypeScript + Vite frontend (`frontend/`) with LiveKit WebRTC SDK, pre-join device check, participant moderation, hand-raise controls, persistent WebSocket chat, direct-to-S3 file sharing, and English LTR / Persian (`fa`) RTL localization.
 - `roomly-server` unified HTTP/WebSocket API Gateway (`axum`) and Tonic internal gRPC server with graceful shutdown, `/healthz`, `/readyz`, `/metrics`, and end-to-end integration tests.
 - `roomly-scheduler` capacity-aware Media Node placement engine with scenario profiles, safety margins, node draining, and allocation audit logging.
 - `roomly-media-control` LiveKit Twirp HTTP client, room-scoped LiveKit JWT minting, ephemeral `coturn` TURN credentials, and webhook signature verification.

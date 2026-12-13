@@ -43,9 +43,9 @@ Every task has a concrete completion condition. Never mark an item done until im
 - [x] Pass storage validation and recording state tests.
 
 ## Phase 11: Frontend Application
-- [ ] Build React + TypeScript + Vite responsive mobile-first app with English LTR & Persian RTL (`fa`) support.
-- [ ] Build Auth, Org/Room Dashboard, Pre-Join Device Check, Meeting/Classroom/Webinar Room UI (LiveKit SDK), Participant Moderation, Persistent Chat, File Sharing, and Screen Share.
-- [ ] Pass `tsc --noEmit`, `eslint`, and Vitest component tests.
+- [x] Build React + TypeScript + Vite responsive mobile-first app with English LTR & Persian RTL (`fa`) support.
+- [x] Build Auth, Org/Room Dashboard, Pre-Join Device Check, Meeting/Classroom/Webinar Room UI (LiveKit SDK), Participant Moderation, Persistent Chat, File Sharing, and Screen Share.
+- [x] Pass `tsc --noEmit`, `eslint`, `vitest`, and production `vite build`.
 
 ## Phase 12–13: Benchmarking, Load Testing & Production Readiness
 - [ ] Build reproducible signaling & media load-testing tools under `benchmarks/`.
