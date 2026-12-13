@@ -1,0 +1,22 @@
+port: 7880
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50100
+  use_external_ip: false
+  udp_port: 7882
+redis:
+  address: redis:6379
+keys:
+  devkey: devsecret_change_me_at_least_32_characters
+logging:
+  level: info
+  json: true
+room:
+  auto_create: false
+  empty_timeout: 300
+  departure_timeout: 20
+webhook:
+  api_key: devkey
+  urls:
+    - http://host.docker.internal:8080/api/v1/webhooks/livekit

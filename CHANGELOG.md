@@ -6,5 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Con
 ## [Unreleased]
 
 ### Added
+- Local infrastructure foundation (`infra/docker/docker-compose.yml`) for PostgreSQL 16, Redis 7, NATS JetStream, MinIO, LiveKit, `coturn`, Prometheus, Grafana, and Loki.
+- Isolated PostgreSQL schema initialization (`infra/docker/postgres-init.sql`) and observability alert rules (`infra/observability/alerts.yml`).
 - Complete initial `docs/` architecture documentation, product/functional/non-functional requirements, capacity planning, security, ADRs (`0001`–`0007`), 6 Mermaid architecture diagrams, 12 service specifications, and 6 operational runbooks.
 - Repository foundation: `.gitignore`, `.gitattributes`, `.editorconfig`, `.gitmessage`, `README.md`, `CONTRIBUTING.md`, `TODO.md`, `.env.example`, and CI validation workflows.

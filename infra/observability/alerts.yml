@@ -1,0 +1,34 @@
+groups:
+  - name: roomly_media_and_control_alerts
+    rules:
+      - alert: MediaNodeHighPacketLoss
+        expr: roomly_media_node_packet_loss_pct > 2.0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Media node {{ $labels.node_id }} experiencing >2% packet loss"
+
+      - alert: MediaNodeNearCapacity
+        expr: roomly_media_node_cpu_pct > 80 or (roomly_media_node_egress_bps / roomly_media_node_nic_capacity_bps) > 0.80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Media node {{ $labels.node_id }} exceeded 80% safety threshold"
+
+      - alert: NoHealthyMediaNodes
+        expr: sum(roomly_media_node_healthy) == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Zero healthy Media Nodes registered with Scheduler"
+
+      - alert: ControlPlaneHigh5xxRate
+        expr: sum(rate(roomly_http_requests_total{status=~"5.."}[5m])) / sum(rate(roomly_http_requests_total[5m])) > 0.01
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "API Gateway 5xx error rate exceeds 1%"

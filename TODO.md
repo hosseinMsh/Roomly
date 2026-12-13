@@ -8,8 +8,8 @@ Every task has a concrete completion condition. Never mark an item done until im
 - [x] Initialize Git repository with `.gitignore`, `.gitattributes`, `.editorconfig`, `.gitmessage`, `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `.env.example`, and CI workflow.
 
 ## Phase 3: Infrastructure Foundation
-- [ ] Create `infra/docker/docker-compose.yml` for Postgres, Redis, NATS JetStream, MinIO, LiveKit, coturn, Prometheus, Grafana, Loki.
-- [ ] Add LiveKit, coturn, Prometheus, Grafana, and NATS configuration files and validate syntax.
+- [x] Create `infra/docker/docker-compose.yml` for Postgres, Redis, NATS JetStream, MinIO, LiveKit, coturn, Prometheus, Grafana, Loki.
+- [x] Add LiveKit, coturn, Prometheus, Grafana, and NATS configuration files and validate syntax (`scripts/validate-infra.py`).
 
 ## Phase 4: Backend Foundation (Rust)
 - [ ] Create `proto/roomly/*.proto` gRPC contracts.
