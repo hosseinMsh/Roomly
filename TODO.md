@@ -23,8 +23,8 @@ Every task has a concrete completion condition. Never mark an item done until im
 - [x] Pass unit & security integration tests for auth, reuse detection, and tenant isolation.
 
 ## Phase 6: Room Management
-- [ ] Implement room creation (`interactive_meeting`, `large_classroom`, `webinar`), lifecycle transitions, roles, invitations, and hand-raise workflow.
-- [ ] Pass room lifecycle & RBAC tests.
+- [x] Implement room creation (`interactive_meeting`, `large_classroom`, `webinar`), lifecycle transitions, roles, invitations, and hand-raise workflow.
+- [x] Pass room lifecycle & RBAC tests.
 
 ## Phase 7: Media Integration
 - [ ] Implement `media-control` service (LiveKit Twirp/API client, room-scoped LiveKit JWT minting, role-to-grant mapping, webhook verification).

@@ -1751,6 +1751,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "roomly-room"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "roomly-common",
+ "serde",
+ "sqlx",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
 name = "rsa"
 version = "0.9.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
