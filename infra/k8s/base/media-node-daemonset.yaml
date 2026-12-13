@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: roomly-media-node
+  namespace: roomly-media
+  labels:
+    app: roomly-media-node
+spec:
+  selector:
+    matchLabels:
+      app: roomly-media-node
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        app: roomly-media-node
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      nodeSelector:
+        roomly.io/role: media
+      terminationGracePeriodSeconds: 3600
+      containers:
+        - name: livekit-server
+          image: livekit/livekit-server:v1.8
+          args: ["--config", "/etc/livekit/livekit.yaml"]
+          ports:
+            - containerPort: 7880
+              hostPort: 7880
+            - containerPort: 7881
+              hostPort: 7881
+            - containerPort: 7882
+              hostPort: 7882
+              protocol: UDP
+          resources:
+            requests:
+              cpu: "2"
+              memory: 4Gi
+        - name: roomly-media-agent
+          image: ghcr.io/roomly/roomly-media-agent:0.1.0
+          env:
+            - name: MEDIA_NODE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: SCHEDULER_HTTP_URL
+              value: http://roomly-control-plane.roomly-control.svc.cluster.local:8080
+            - name: MEDIA_NIC_CAPACITY_BPS
+              value: "10000000000"
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "wget -qO- --post-data='' http://127.0.0.1:9100/drain || true"]
+          ports:
+            - name: metrics
+              containerPort: 9100
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi

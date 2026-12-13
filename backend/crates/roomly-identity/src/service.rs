@@ -55,7 +55,7 @@ impl IdentityAppService {
             updated_at: now,
         };
 
-        let slug = format!("org-{}", &user_id.simple().to_string()[..12]);
+        let slug = format!("org-{}", user_id.simple());
         let default_org = Organization {
             org_id: Uuid::now_v7(),
             name: format!("{display_name}'s Workspace"),

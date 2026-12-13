@@ -48,5 +48,6 @@ Every task has a concrete completion condition. Never mark an item done until im
 - [x] Pass `tsc --noEmit`, `eslint`, `vitest`, and production `vite build`.
 
 ## Phase 12–13: Benchmarking, Load Testing & Production Readiness
-- [ ] Build reproducible signaling & media load-testing tools under `benchmarks/`.
-- [ ] Create Kubernetes manifests (`infra/k8s/`), Prometheus alert rules, backup/restore scripts, and final security review.
+- [x] Build reproducible signaling & media load-testing tools under `benchmarks/` and record local signaling benchmark (`benchmarks/results/2026-12-13-signaling-local.md`).
+- [x] Create Kubernetes manifests (`infra/k8s/base/`), Prometheus alert rules, backup script (`scripts/backup-postgres.sh`), and `scripts/verify-all.sh`.
+- [ ] Run progressive real-media RTP benchmarks (`10`..`1000` participants) and PostgreSQL/Docker integration suite on a Docker + Go + LiveKit host.

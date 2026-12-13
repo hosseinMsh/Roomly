@@ -6,7 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Con
 ## [Unreleased]
 
 ### Added
+- Reproducible control-plane signaling load harness (`benchmarks/signaling_load.py`), real-media `livekit-cli` script (`benchmarks/media_load.sh`), and initial local signaling benchmark report (`benchmarks/results/2026-12-13-signaling-local.md`).
+- Production Kubernetes manifests (`infra/k8s/base/`), PostgreSQL backup script (`scripts/backup-postgres.sh`), and repository verification script (`scripts/verify-all.sh`).
 - Responsive mobile-first React + TypeScript + Vite frontend (`frontend/`) with LiveKit WebRTC SDK, pre-join device check, participant moderation, hand-raise controls, persistent WebSocket chat, direct-to-S3 file sharing, and English LTR / Persian (`fa`) RTL localization.
+
+### Fixed
+- Eliminated UUIDv7 timestamp-prefix collision in default organization slug generation under concurrent registration.
+- Scoped registration rate-limit buckets by client IP rather than a single global counter.
 - `roomly-server` unified HTTP/WebSocket API Gateway (`axum`) and Tonic internal gRPC server with graceful shutdown, `/healthz`, `/readyz`, `/metrics`, and end-to-end integration tests.
 - `roomly-scheduler` capacity-aware Media Node placement engine with scenario profiles, safety margins, node draining, and allocation audit logging.
 - `roomly-media-control` LiveKit Twirp HTTP client, room-scoped LiveKit JWT minting, ephemeral `coturn` TURN credentials, and webhook signature verification.

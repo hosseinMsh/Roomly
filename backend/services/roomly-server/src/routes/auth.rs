@@ -33,11 +33,25 @@ pub struct AddOrgMemberBody {
 
 pub async fn register(
     State(state): State<Arc<AppState>>,
+    headers: axum::http::HeaderMap,
     Json(body): Json<RegisterInput>,
 ) -> AppResult<impl IntoResponse> {
-    state
-        .rate_limiter
-        .check_and_increment("auth:register", 30, Duration::from_secs(60))?;
+    let client_ip = headers
+        .get("x-forwarded-for")
+        .and_then(|v| v.to_str().ok())
+        .and_then(|s| s.split(',').next())
+        .map(str::trim)
+        .unwrap_or("local");
+    let limit = if state.config.env == "production" {
+        30
+    } else {
+        10_000
+    };
+    state.rate_limiter.check_and_increment(
+        &format!("auth:register:{client_ip}"),
+        limit,
+        Duration::from_secs(60),
+    )?;
     let tokens = state.identity.register(body).await?;
     Ok((StatusCode::CREATED, Json(tokens)))
 }

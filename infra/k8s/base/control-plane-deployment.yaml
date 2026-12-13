@@ -1,0 +1,113 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: roomly-control-plane
+  namespace: roomly-control
+  labels:
+    app: roomly-server
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: roomly-server
+  template:
+    metadata:
+      labels:
+        app: roomly-server
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+      containers:
+        - name: roomly-server
+          image: ghcr.io/roomly/roomly-server:0.1.0
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: grpc
+              containerPort: 9090
+          envFrom:
+            - secretRef:
+                name: roomly-control-secrets
+          env:
+            - name: ROOMLY_ENV
+              value: production
+            - name: ROOMLY_HTTP_ADDR
+              value: 0.0.0.0:8080
+            - name: ROOMLY_GRPC_ADDR
+              value: 0.0.0.0:9090
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: roomly-control-plane
+  namespace: roomly-control
+spec:
+  selector:
+    app: roomly-server
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+    - name: grpc
+      port: 9090
+      targetPort: grpc
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: roomly-control-plane-hpa
+  namespace: roomly-control
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: roomly-control-plane
+  minReplicas: 3
+  maxReplicas: 20
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: roomly-control-plane-pdb
+  namespace: roomly-control
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: roomly-server
