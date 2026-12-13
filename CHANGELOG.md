@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Con
 ## [Unreleased]
 
 ### Added
+- `roomly-server` unified HTTP/WebSocket API Gateway (`axum`) and Tonic internal gRPC server with graceful shutdown, `/healthz`, `/readyz`, `/metrics`, and end-to-end integration tests.
+- `roomly-scheduler` capacity-aware Media Node placement engine with scenario profiles, safety margins, node draining, and allocation audit logging.
+- `roomly-media-control` LiveKit Twirp HTTP client, room-scoped LiveKit JWT minting, ephemeral `coturn` TURN credentials, and webhook signature verification.
+- `roomly-chat` persistent monotonic-sequence room messaging, NATS JetStream / local broadcast bus, WebSocket fan-out, and `after_seq` reconnection replay.
+- `roomly-storage` AWS SigV4 S3 presigned PUT/GET URL generation, MIME/size/quota enforcement, and recording lifecycle with retention expiration.
+- Go `media/` (`roomly-media-agent`) collecting host CPU/RAM/NIC and media telemetry with `/healthz`, `/metrics`, and `/drain` endpoints.
 - `roomly-room` crate implementing room lifecycle state machine, contextual roles, mode-based media grants, hand-raise queue/promotion, bans, and limited-use invitations.
 - `roomly-identity` crate implementing Argon2id registration/login, rotating refresh tokens with reuse family revocation, session management, user profiles (`en`/`fa`), and multi-tenant organization RBAC (with PostgreSQL and in-memory repositories).
 - gRPC Protobuf contracts (`proto/roomly/*.proto`) and `roomly-proto` crate compiled via `protox` + `tonic-build`.

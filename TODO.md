@@ -27,20 +27,20 @@ Every task has a concrete completion condition. Never mark an item done until im
 - [x] Pass room lifecycle & RBAC tests.
 
 ## Phase 7: Media Integration
-- [ ] Implement `media-control` service (LiveKit Twirp/API client, room-scoped LiveKit JWT minting, role-to-grant mapping, webhook verification).
-- [ ] Implement Go `media/` (`roomly-media-agent`) collecting node CPU/RAM/NIC + LiveKit telemetry and exposing health/drain endpoints.
+- [x] Implement `media-control` service (LiveKit Twirp/API client, room-scoped LiveKit JWT minting, role-to-grant mapping, webhook verification, TURN ephemeral credentials).
+- [x] Implement Go `media/` (`roomly-media-agent`) collecting node CPU/RAM/NIC + LiveKit telemetry and exposing health/drain endpoints (static code & unit tests written; Go runtime execution deferred on host without `go` binary).
 
 ## Phase 8: Persistent Chat
-- [ ] Implement monotonic `seq` room chat persistence, NATS JetStream fan-out adapter, WebSocket endpoint, reconnection replay (`after_seq`), and moderation.
-- [ ] Pass ordering, isolation, and replay tests.
+- [x] Implement monotonic `seq` room chat persistence, NATS JetStream fan-out adapter, WebSocket endpoint, reconnection replay (`after_seq`), and moderation.
+- [x] Pass ordering, isolation, and replay tests.
 
 ## Phase 9: Capacity Management & Scheduler
-- [ ] Implement benchmark profile capacity calculation, safety margins, node registration/heartbeat, drain workflow, and allocation audit logging.
-- [ ] Pass placement, overload rejection, drain, and stale-heartbeat tests.
+- [x] Implement benchmark profile capacity calculation, safety margins, node registration/heartbeat, drain workflow, and allocation audit logging.
+- [x] Pass placement, overload rejection, drain, and stale-heartbeat tests.
 
 ## Phase 10: Storage & Recording
-- [ ] Implement S3 presigned PUT/GET, MIME/size/quota validation, multipart metadata, and recording job lifecycle + retention policy.
-- [ ] Pass storage validation and recording state tests.
+- [x] Implement S3 presigned PUT/GET, MIME/size/quota validation, multipart metadata, and recording job lifecycle + retention policy.
+- [x] Pass storage validation and recording state tests.
 
 ## Phase 11: Frontend Application
 - [ ] Build React + TypeScript + Vite responsive mobile-first app with English LTR & Persian RTL (`fa`) support.

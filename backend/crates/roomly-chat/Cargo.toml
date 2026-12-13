@@ -1,0 +1,17 @@
+[package]
+name = "roomly-chat"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-nats.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+dashmap.workspace = true
+roomly-common = { path = "../roomly-common" }
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+uuid.workspace = true

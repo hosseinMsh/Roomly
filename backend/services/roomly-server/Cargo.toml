@@ -1,0 +1,34 @@
+[package]
+name = "roomly-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-nats.workspace = true
+async-trait.workspace = true
+axum.workspace = true
+chrono.workspace = true
+futures.workspace = true
+roomly-chat = { path = "../../crates/roomly-chat" }
+roomly-common = { path = "../../crates/roomly-common" }
+roomly-identity = { path = "../../crates/roomly-identity" }
+roomly-media-control = { path = "../../crates/roomly-media-control" }
+roomly-proto = { path = "../../crates/roomly-proto" }
+roomly-room = { path = "../../crates/roomly-room" }
+roomly-scheduler = { path = "../../crates/roomly-scheduler" }
+roomly-storage = { path = "../../crates/roomly-storage" }
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tonic.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+reqwest.workspace = true
+tokio-stream = { version = "0.1", features = ["net"] }
+tokio-tungstenite = "0.29"
