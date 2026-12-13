@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package roomly.storage.v1;
+
+service StorageService {
+  rpc GetRoomStorageUsage(GetRoomStorageUsageRequest) returns (GetRoomStorageUsageResponse);
+}
+
+message GetRoomStorageUsageRequest {
+  string org_id = 1;
+  string room_id = 2;
+}
+
+message GetRoomStorageUsageResponse {
+  uint64 total_bytes = 1;
+  uint32 file_count = 2;
+}

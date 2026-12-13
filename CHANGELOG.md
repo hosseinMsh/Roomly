@@ -6,6 +6,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Con
 ## [Unreleased]
 
 ### Added
+- gRPC Protobuf contracts (`proto/roomly/*.proto`) and `roomly-proto` crate compiled via `protox` + `tonic-build`.
+- PostgreSQL initial migration (`backend/migrations/0001_initial_schema.sql`) covering isolated schemas and transactional outbox.
+- `roomly-common` crate with `AppError`, `AppConfig`, Argon2id password hashing, HS256 JWT issuance/verification, rate limiting, tracing, and Prometheus metrics registry.
 - Local infrastructure foundation (`infra/docker/docker-compose.yml`) for PostgreSQL 16, Redis 7, NATS JetStream, MinIO, LiveKit, `coturn`, Prometheus, Grafana, and Loki.
 - Isolated PostgreSQL schema initialization (`infra/docker/postgres-init.sql`) and observability alert rules (`infra/observability/alerts.yml`).
 - Complete initial `docs/` architecture documentation, product/functional/non-functional requirements, capacity planning, security, ADRs (`0001`–`0007`), 6 Mermaid architecture diagrams, 12 service specifications, and 6 operational runbooks.

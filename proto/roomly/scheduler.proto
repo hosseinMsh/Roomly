@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package roomly.scheduler.v1;
+
+import "roomly/common.proto";
+
+service SchedulerService {
+  rpc RegisterNode(RegisterNodeRequest) returns (RegisterNodeResponse);
+  rpc ReportHeartbeat(ReportHeartbeatRequest) returns (ReportHeartbeatResponse);
+  rpc AllocateRoom(AllocateRoomRequest) returns (AllocateRoomResponse);
+  rpc DrainNode(DrainNodeRequest) returns (DrainNodeResponse);
+}
+
+message RegisterNodeRequest {
+  string node_id = 1;
+  string region = 2;
+  string ws_url = 3;
+  string api_url = 4;
+  uint64 nic_capacity_bps = 5;
+  uint64 memory_total_bytes = 6;
+  uint32 cpu_cores = 7;
+}
+
+message RegisterNodeResponse {
+  bool accepted = 1;
+  uint32 heartbeat_interval_secs = 2;
+}
+
+message ReportHeartbeatRequest {
+  string node_id = 1;
+  double cpu_utilization_pct = 2;
+  uint64 memory_used_bytes = 3;
+  uint64 memory_total_bytes = 4;
+  uint64 network_ingress_bps = 5;
+  uint64 network_egress_bps = 6;
+  uint32 active_rooms = 7;
+  uint32 active_participants = 8;
+  uint32 published_tracks = 9;
+  uint32 subscribed_tracks = 10;
+  double packet_loss_pct = 11;
+  double jitter_ms = 12;
+  double media_latency_ms = 13;
+  roomly.common.v1.NodeHealthStatus health_status = 14;
+}
+
+message ReportHeartbeatResponse {
+  bool acknowledged = 1;
+  bool should_drain = 2;
+}
+
+message AllocateRoomRequest {
+  string room_id = 1;
+  string org_id = 2;
+  roomly.common.v1.RoomMode mode = 3;
+  uint32 expected_participants = 4;
+  string preferred_region = 5;
+}
+
+message AllocateRoomResponse {
+  string node_id = 1;
+  string ws_url = 2;
+  string api_url = 3;
+  double score = 4;
+}
+
+message DrainNodeRequest {
+  string node_id = 1;
+  string reason = 2;
+}
+
+message DrainNodeResponse {
+  bool draining = 1;
+  uint32 active_rooms = 2;
+}

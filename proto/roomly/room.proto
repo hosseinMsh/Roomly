@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package roomly.room.v1;
+
+import "roomly/common.proto";
+
+service RoomService {
+  rpc AuthorizeJoin(AuthorizeJoinRequest) returns (AuthorizeJoinResponse);
+}
+
+message AuthorizeJoinRequest {
+  string room_id = 1;
+  string user_id = 2;
+}
+
+message AuthorizeJoinResponse {
+  bool allowed = 1;
+  roomly.common.v1.ParticipantRole role = 2;
+  roomly.common.v1.RoomMode mode = 3;
+  string assigned_node_id = 4;
+  string reason = 5;
+}

@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package roomly.chat.v1;
+
+service ChatService {
+  rpc PostSystemMessage(PostSystemMessageRequest) returns (PostSystemMessageResponse);
+}
+
+message PostSystemMessageRequest {
+  string room_id = 1;
+  string content = 2;
+}
+
+message PostSystemMessageResponse {
+  uint64 seq = 1;
+  string message_id = 2;
+}

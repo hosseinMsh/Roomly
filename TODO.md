@@ -12,10 +12,10 @@ Every task has a concrete completion condition. Never mark an item done until im
 - [x] Add LiveKit, coturn, Prometheus, Grafana, and NATS configuration files and validate syntax (`scripts/validate-infra.py`).
 
 ## Phase 4: Backend Foundation (Rust)
-- [ ] Create `proto/roomly/*.proto` gRPC contracts.
-- [ ] Create Rust workspace (`backend/Cargo.toml`) with `roomly-common`, `roomly-proto`, `roomly-db`, and `roomly-server`.
-- [ ] Implement structured errors, config loader, tracing/OpenTelemetry setup, health/readiness endpoints, and PostgreSQL migrations.
-- [ ] Pass `cargo fmt --check`, `cargo clippy -- -D warnings`, and `cargo test`.
+- [x] Create `proto/roomly/*.proto` gRPC contracts.
+- [x] Create Rust workspace (`backend/Cargo.toml`) with `roomly-common` and `roomly-proto` (pure-Rust `protox` + `tonic-build`).
+- [x] Implement structured errors, config loader, tracing setup, auth/JWT/Argon2id primitives, and PostgreSQL migrations (`backend/migrations/0001_initial_schema.sql`).
+- [x] Pass `cargo fmt --check`, `cargo clippy -- -D warnings`, and `cargo test`.
 
 ## Phase 5: Identity, User & Organization Services
 - [ ] Implement Argon2id registration, login, short-lived JWT issuance, refresh token rotation with reuse revocation, and session management.

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package roomly.identity.v1;
+
+service IdentityService {
+  rpc VerifyAccessToken(VerifyAccessTokenRequest) returns (VerifyAccessTokenResponse);
+}
+
+message VerifyAccessTokenRequest {
+  string token = 1;
+}
+
+message VerifyAccessTokenResponse {
+  bool valid = 1;
+  string user_id = 2;
+  string session_id = 3;
+  int64 expires_at_unix = 4;
+}

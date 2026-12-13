@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package roomly.media_control.v1;
+
+import "roomly/common.proto";
+
+service MediaControlService {
+  rpc ProvisionRoom(ProvisionRoomRequest) returns (ProvisionRoomResponse);
+  rpc IssueMediaToken(IssueMediaTokenRequest) returns (IssueMediaTokenResponse);
+  rpc UpdateParticipantPermissions(UpdateParticipantPermissionsRequest) returns (UpdateParticipantPermissionsResponse);
+}
+
+message ProvisionRoomRequest {
+  string room_id = 1;
+  string node_api_url = 2;
+  uint32 max_participants = 3;
+  roomly.common.v1.RoomMode mode = 4;
+}
+
+message ProvisionRoomResponse {
+  bool provisioned = 1;
+}
+
+message IssueMediaTokenRequest {
+  string room_id = 1;
+  string user_id = 2;
+  string display_name = 3;
+  roomly.common.v1.ParticipantRole role = 4;
+  bool can_publish = 5;
+  bool can_subscribe = 6;
+  bool can_publish_data = 7;
+}
+
+message IssueMediaTokenResponse {
+  string token = 1;
+  int64 expires_at_unix = 2;
+}
+
+message UpdateParticipantPermissionsRequest {
+  string room_id = 1;
+  string user_id = 2;
+  string node_api_url = 3;
+  bool can_publish = 4;
+  bool can_subscribe = 5;
+  bool can_publish_data = 6;
+}
+
+message UpdateParticipantPermissionsResponse {
+  bool updated = 1;
+}
